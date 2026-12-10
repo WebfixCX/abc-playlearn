@@ -1,0 +1,284 @@
+---
+import "@fontsource/outfit/400.css";
+import "@fontsource/outfit/500.css";
+import "@fontsource/outfit/600.css";
+import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import { contact, nav, routes, ui, NOINDEX, type Lang } from "../data/site";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** URL of the same page in the other language */
+  altPath: string;
+  isHome?: boolean;
+  image?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { lang, title, description, altPath, isHome = false, image = "/img/og.jpg", jsonLd } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === "pl" ? "en" : "pl";
+const pageTitle = title ? `${title} | ABC Play & Learn` : t.siteTitle;
+const desc = description ?? t.siteDescription;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const altUrl = new URL(altPath, Astro.site).href;
+const plUrl = lang === "pl" ? canonical : altUrl;
+const enUrl = lang === "en" ? canonical : altUrl;
+const home = routes[lang].home;
+const anchor = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
+---
+
+<!doctype html>
+<html lang={t.htmlLang} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.remove("no-js");</script>
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    {NOINDEX && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="pl" href={plUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={plUrl} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/DimboPL.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#fec42b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ABC Play & Learn" />
+    <meta property="og:locale" content={t.locale} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skip}</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo-cloud" href={home} aria-label={t.homeLabel}>
+          <img src="/img/logo-cloud.webp" width="310" height="190" alt="ABC Play & Learn" fetchpriority="high" />
+        </a>
+        <a class="lang-switch" href={altPath} hreflang={other} lang={other} aria-label={t.otherLangLabel}>{t.otherLang}</a>
+        <div class="sun">
+          <nav class="sun-nav" aria-label="Menu" data-menu>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" data-menu-toggle>
+              <Icon name="menu" />
+              <span class="label">{t.menu}</span>
+            </button>
+            <ul id="main-menu">
+              {nav[lang].map((item) => (
+                <li><a href={anchor(item.id)}>{item.label}</a></li>
+              ))}
+              <li class="lang-item"><a href={altPath} hreflang={other} lang={other}>{t.otherLangLabel}</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <img class="pond" src="/img/pond.webp" width="1100" height="257" alt="" loading="lazy" />
+      <div class="flower-divider" aria-hidden="true"></div>
+      <div class="footer-band">
+        <div class="wrap footer-grid">
+          <div>
+            <img class="footer-logo" src="/img/logo-small.png" width="141" height="160" alt="" loading="lazy" />
+            <p>{t.footerAbout}</p>
+          </div>
+          <div>
+            <h2>{t.footerContact}</h2>
+            <ul>
+              <li>{contact.street}, {contact.city}</li>
+              <li><a href={contact.phoneHref}>{contact.phone}</a></li>
+              <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+              <li>{lang === "pl" ? "pon.–pt." : "Mon–Fri"} {contact.hours}</li>
+            </ul>
+          </div>
+          <div>
+            <h2>{t.footerFollow}</h2>
+            <ul>
+              <li><a href={contact.facebook} rel="noopener">Facebook</a></li>
+              <li><a href={contact.instagram} rel="noopener">Instagram</a></li>
+            </ul>
+            <ul class="footer-nav" style="margin-top:14px">
+              {nav[lang].map((item) => (
+                <li><a href={anchor(item.id)}>{item.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="wrap">
+          <span>© {new Date().getFullYear()} {contact.legalName}. {t.rights}</span>
+          <a href={altPath} hreflang={other} lang={other}>{t.otherLangLabel}</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="call-bar">
+      <a class="btn" href={contact.phoneHref}><Icon name="phone" />{t.call}</a>
+      <a class="btn btn--light" href={`mailto:${contact.email}`}><Icon name="mail" />{t.write}</a>
+    </div>
+
+    <dialog class="lightbox" aria-label={t.photo} data-lightbox-dialog>
+      <div class="lightbox__stage"><img alt="" data-lb-img /></div>
+      <p class="lightbox__caption" aria-live="polite"><span data-lb-caption></span><span data-lb-count></span></p>
+      <button class="round-btn lightbox__close" type="button" data-lb-close aria-label={t.close}><Icon name="close" /></button>
+      <button class="round-btn lightbox__prev" type="button" data-lb-prev aria-label={t.prev}><Icon name="left" /></button>
+      <button class="round-btn lightbox__next" type="button" data-lb-next aria-label={t.next}><Icon name="right" /></button>
+    </dialog>
+
+    <script>
+      // ---- mobile menu (inside the sun)
+      const menu = document.querySelector<HTMLElement>("[data-menu]");
+      const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+      if (menu && toggle) {
+        const setOpen = (open: boolean) => {
+          menu.classList.toggle("is-open", open);
+          toggle.setAttribute("aria-expanded", String(open));
+        };
+        toggle.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+        menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+        document.addEventListener("keydown", (e) => e.key === "Escape" && setOpen(false));
+        document.addEventListener("click", (e) => {
+          if (menu.classList.contains("is-open") && !menu.contains(e.target as Node)) setOpen(false);
+        });
+      }
+
+      // ---- tabs (daily schedule, menu, gallery albums)
+      document.querySelectorAll<HTMLElement>("[data-tabs]").forEach((box) => {
+        const tabs = Array.from(box.querySelectorAll<HTMLButtonElement>("[role=tab]"));
+        const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")!)!);
+        const select = (i: number, focus = false) => {
+          tabs.forEach((t, k) => {
+            t.setAttribute("aria-selected", String(k === i));
+            t.tabIndex = k === i ? 0 : -1;
+            panels[k].hidden = k !== i;
+          });
+          if (focus) tabs[i].focus();
+        };
+        tabs.forEach((t, i) => {
+          t.addEventListener("click", () => select(i));
+          t.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") select((i + 1) % tabs.length, true);
+            if (e.key === "ArrowLeft") select((i - 1 + tabs.length) % tabs.length, true);
+          });
+        });
+        select(Math.max(0, tabs.findIndex((t) => t.getAttribute("aria-selected") === "true")));
+      });
+
+      // ---- gallery filter
+      document.querySelectorAll<HTMLElement>("[data-filter]").forEach((bar) => {
+        const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>("button"));
+        const items = document.querySelectorAll<HTMLElement>("[data-album]");
+        buttons.forEach((b) =>
+          b.addEventListener("click", () => {
+            const id = b.dataset.value;
+            buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            items.forEach((it) => (it.hidden = !!id && id !== "all" && it.dataset.album !== id));
+          }),
+        );
+      });
+
+      // ---- hero photo slider in the cloud
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelectorAll<HTMLElement>("[data-slider]").forEach((slider) => {
+        const slides = Array.from(slider.querySelectorAll<HTMLElement>(".slider__slide"));
+        let i = 0;
+        let timer: number | undefined;
+        const show = (n: number) => {
+          slides[i].classList.remove("is-active");
+          slides[i].setAttribute("aria-hidden", "true");
+          i = (n + slides.length) % slides.length;
+          const img = slides[i].querySelector("img");
+          if (img && img.loading === "lazy") img.loading = "eager";
+          slides[i].classList.add("is-active");
+          slides[i].removeAttribute("aria-hidden");
+        };
+        const stop = () => timer && window.clearInterval(timer);
+        slider.querySelector("[data-prev]")?.addEventListener("click", () => (stop(), show(i - 1)));
+        slider.querySelector("[data-next]")?.addEventListener("click", () => (stop(), show(i + 1)));
+        if (!reduce && slides.length > 1) {
+          timer = window.setInterval(() => show(i + 1), 6000);
+          slider.addEventListener("pointerenter", stop, { once: true });
+          slider.addEventListener("focusin", stop, { once: true });
+        }
+      });
+
+      // ---- lightbox for photo grids
+      const dlg = document.querySelector<HTMLDialogElement>("[data-lightbox-dialog]");
+      if (dlg) {
+        const img = dlg.querySelector<HTMLImageElement>("[data-lb-img]")!;
+        const cap = dlg.querySelector<HTMLElement>("[data-lb-caption]")!;
+        const count = dlg.querySelector<HTMLElement>("[data-lb-count]")!;
+        let group: HTMLAnchorElement[] = [];
+        let idx = 0;
+        const render = () => {
+          const a = group[idx];
+          img.src = a.href;
+          img.alt = a.dataset.caption || a.querySelector("img")?.alt || "";
+          cap.textContent = a.dataset.caption || "";
+          count.textContent = group.length > 1 ? `${idx + 1} / ${group.length}` : "";
+          const nxt = group[(idx + 1) % group.length];
+          if (nxt) new Image().src = nxt.href;
+        };
+        const step = (d: number) => {
+          idx = (idx + d + group.length) % group.length;
+          render();
+        };
+        document.addEventListener("click", (e) => {
+          const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-lightbox]");
+          if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          const root = a.closest("[data-gallery]") || document;
+          group = Array.from(root.querySelectorAll<HTMLAnchorElement>("a[data-lightbox]")).filter((x) => !x.closest("[hidden]"));
+          idx = Math.max(0, group.indexOf(a));
+          render();
+          dlg.showModal();
+        });
+        dlg.querySelector("[data-lb-close]")!.addEventListener("click", () => dlg.close());
+        dlg.querySelector("[data-lb-prev]")!.addEventListener("click", () => step(-1));
+        dlg.querySelector("[data-lb-next]")!.addEventListener("click", () => step(1));
+        dlg.addEventListener("click", (e) => e.target === dlg && dlg.close());
+        dlg.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") step(1);
+          if (e.key === "ArrowLeft") step(-1);
+        });
+        let x0: number | null = null;
+        dlg.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+        dlg.addEventListener("touchend", (e) => {
+          if (x0 === null) return;
+          const dx = e.changedTouches[0].clientX - x0;
+          if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+          x0 = null;
+        });
+        dlg.addEventListener("close", () => img.removeAttribute("src"));
+      }
+
+      // ---- Google map only after a click (no third-party cookies until then)
+      document.querySelectorAll<HTMLButtonElement>("[data-map]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const box = btn.closest(".map")!;
+          const frame = document.createElement("iframe");
+          frame.src = btn.dataset.map!;
+          frame.title = btn.dataset.title || "Google Maps";
+          frame.loading = "lazy";
+          frame.referrerPolicy = "no-referrer-when-downgrade";
+          box.append(frame);
+        }),
+      );
+    </script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import PhotoGrid from "./PhotoGrid.astro";
+import gallery from "../data/gallery.json";
+import { home, routes, ui, type Lang } from "../data/site";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const c = home[lang].gallery;
+const other: Lang = lang === "pl" ? "en" : "pl";
+const photos = gallery.flatMap((a) => a.items.map((p) => ({ ...p, album: a.id })));
+---
+<Base lang={lang} title={c.title} description={c.intro} altPath={routes[other].gallery}>
+  <div class="wrap page">
+    <div class="cloud-panel">
+      <div class="cloud-panel__body">
+        <h1>{c.title}</h1>
+        <p class="page-intro">{c.intro}</p>
+        <div class="filters" data-filter role="group" aria-label={c.title}>
+          <button class="tabs__tab" type="button" data-value="all" aria-pressed="true">{t.galleryAll} ({photos.length})</button>
+          {gallery.map((a) => (
+            <button class="tabs__tab" type="button" data-value={a.id} aria-pressed="false">{a.name[lang]} ({a.items.length})</button>
+          ))}
+        </div>
+        <PhotoGrid photos={photos} captions />
+        <p class="center"><a class="link-arrow" href={routes[lang].home}>{t.backHome}</a></p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .filters :global(button[aria-pressed="true"]) {
+    background: var(--sun);
+    border-color: var(--sun);
+    color: var(--sun-text);
+  }
+</style>

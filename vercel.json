@@ -1,0 +1,148 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "astro build",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/site",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/site/blog/page/:n",
+      "destination": "/aktualnosci/",
+      "permanent": true
+    },
+    {
+      "source": "/site/category/:path*",
+      "destination": "/aktualnosci/",
+      "permanent": true
+    },
+    {
+      "source": "/site/feed",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/site/o-nas",
+      "destination": "/#o-nas",
+      "permanent": true
+    },
+    {
+      "source": "/site/metoda-nauczania",
+      "destination": "/#metoda",
+      "permanent": true
+    },
+    {
+      "source": "/site/zywienie",
+      "destination": "/#zywienie",
+      "permanent": true
+    },
+    {
+      "source": "/site/oplaty",
+      "destination": "/#oplaty",
+      "permanent": true
+    },
+    {
+      "source": "/site/dzieci-3-letnie",
+      "destination": "/#rozklad-dnia",
+      "permanent": true
+    },
+    {
+      "source": "/site/dzieci-5-6-letnie",
+      "destination": "/#rozklad-dnia",
+      "permanent": true
+    },
+    {
+      "source": "/site/kontakt",
+      "destination": "/#kontakt",
+      "permanent": true
+    },
+    {
+      "source": "/site/galeria",
+      "destination": "/galeria/",
+      "permanent": true
+    },
+    {
+      "source": "/site/blog",
+      "destination": "/aktualnosci/",
+      "permanent": true
+    },
+    {
+      "source": "/site/calendar",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/site/cookie-policy",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/site/sample-page",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/site/482-2",
+      "destination": "/aktualnosci/a-trip-to-the-chocolate-factory/",
+      "permanent": true
+    },
+    {
+      "source": "/site/hocus-pocus",
+      "destination": "/aktualnosci/hokus-pokus-z-magia-na-wesolo/",
+      "permanent": true
+    },
+    {
+      "source": "/site/once-upon-a-time-saturday-club",
+      "destination": "/aktualnosci/saturday-club/",
+      "permanent": true
+    },
+    {
+      "source": "/site/saturday-club-zajecia-w-naszym-przedszkolu-w-sobotnie-poranki-w-jezyku-angielskim-dla-wszystkich-chetnych-dzieci",
+      "destination": "/aktualnosci/saturday-club/",
+      "permanent": true
+    },
+    {
+      "source": "/site/wp-content/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/site/:slug",
+      "destination": "/aktualnosci/:slug/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(img|media)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ]
+}

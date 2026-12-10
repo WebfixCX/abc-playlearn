@@ -1,0 +1,38 @@
+---
+interface Photo {
+  sm: string;
+  lg: string;
+  w: number;
+  h: number;
+  smw: number;
+  title?: string;
+  album?: string;
+}
+interface Props {
+  photos: Photo[];
+  captions?: boolean;
+  class?: string;
+  lazy?: boolean;
+  altFallback?: string;
+}
+const { photos, captions = false, class: cls = "", lazy = true, altFallback = "" } = Astro.props;
+---
+<ul class={`photo-grid ${cls}`} data-gallery>
+  {photos.map((p) => (
+    <li data-album={p.album}>
+      <figure class="photo" style="margin:0">
+        <a href={p.lg} data-lightbox data-caption={p.title || altFallback}>
+          <img
+            src={p.sm}
+            width={p.smw}
+            height={Math.round((p.smw * p.h) / p.w)}
+            alt={p.title || altFallback}
+            loading={lazy ? "lazy" : "eager"}
+            decoding="async"
+          />
+        </a>
+        {captions && p.title && <figcaption lang="en">{p.title}</figcaption>}
+      </figure>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import { routes, ui } from "../data/site";
+const t = ui.pl;
+const e = ui.en;
+---
+<Base lang="pl" title={t.notFoundTitle} altPath={routes.en.home}>
+  <div class="wrap page">
+    <div class="cloud-panel">
+      <div class="cloud-panel__body center">
+        <h1>{t.notFoundTitle}</h1>
+        <p>{t.notFoundText}</p>
+        <p lang="en">{e.notFoundText}</p>
+        <p style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+          <a class="btn" href={routes.pl.home}>{t.backHome}</a>
+          <a class="btn btn--light" href={routes.pl.news}>{t.backToNews}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</Base>

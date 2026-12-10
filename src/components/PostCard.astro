@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { postUrl, ui, type Lang } from "../data/site";
+
+interface Props {
+  post: CollectionEntry<"posts">;
+  lang: Lang;
+  headingLevel?: "h2" | "h3";
+}
+const { post, lang, headingLevel = "h3" } = Astro.props;
+const { title, date, excerpt, images, media } = post.data;
+const url = postUrl(lang, post.id);
+const cover = images[0];
+const poster = media.find((m) => m.poster)?.poster;
+const H = headingLevel;
+const dateText = date.toLocaleDateString(ui[lang].dateLocale, { day: "numeric", month: "long", year: "numeric" });
+---
+<article class="post-card">
+  <a class="post-card__img" href={url} tabindex="-1" aria-hidden="true">
+    {cover ? (
+      <img src={cover.sm} width={cover.smw} height={Math.round((cover.smw * cover.h) / cover.w)} alt="" loading="lazy" decoding="async" />
+    ) : poster ? (
+      <img src={poster} width="640" height="480" alt="" loading="lazy" decoding="async" />
+    ) : (
+      <span class="post-card__blank"><img src="/img/bird-cloud.webp" width="212" height="280" alt="" loading="lazy" /></span>
+    )}
+    {media.length > 0 && <span class="post-card__badge">{media[0].type === "video" ? "▶" : "♪"}</span>}
+  </a>
+  <div class="post-card__body">
+    <time datetime={date.toISOString().slice(0, 10)}>{dateText}</time>
+    <H><a href={url} lang={post.data.lang}>{title}</a></H>
+    {excerpt ? <p lang={post.data.lang}>{excerpt}</p> : media.length ? <p>{media[0].type === "video" ? "▶ Video" : "♪ Audio"}</p> : images.length > 1 ? <p>{images.length} {ui[lang].photos}</p> : null}
+  </div>
+</article>

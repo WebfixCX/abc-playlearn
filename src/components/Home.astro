@@ -1,0 +1,305 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Icon from "./Icon.astro";
+import PhotoGrid from "./PhotoGrid.astro";
+import PostCard from "./PostCard.astro";
+import gallery from "../data/gallery.json";
+import { contact, galleryTeaser, heroPhotos, home, menu, routes, schedule, ui, type Lang } from "../data/site";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const c = home[lang];
+const other: Lang = lang === "pl" ? "en" : "pl";
+
+const allPhotos = gallery.flatMap((a) => a.items.map((p) => ({ ...p, album: a.id })));
+const hero = heroPhotos.map((i) => allPhotos[i]);
+const teaser = galleryTeaser.map((i) => allPhotos[i]);
+
+const posts = (await getCollection("posts")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const latest = posts.slice(0, 3);
+const m = menu[lang];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Preschool",
+  name: "ABC Play & Learn",
+  alternateName: contact.legalName,
+  url: new URL(routes[lang].home, Astro.site).href,
+  logo: new URL("/img/logo-small.png", Astro.site).href,
+  image: new URL("/img/og.jpg", Astro.site).href,
+  telephone: "+48 22 616 20 66",
+  email: contact.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Genewska 27",
+    addressLocality: "Warszawa",
+    addressRegion: "mazowieckie",
+    addressCountry: "PL",
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "07:30",
+      closes: "18:00",
+    },
+  ],
+  availableLanguage: ["English", "Polish"],
+  sameAs: [contact.facebook, contact.instagram],
+};
+---
+
+<Base lang={lang} altPath={routes[other].home} isHome jsonLd={jsonLd}>
+  <!-- HERO: headline + real photos in the cloud (the old site showed plugin demo pictures here) -->
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero__text">
+      <h1 id="hero-title">{c.title}</h1>
+      <p class="hero__lead">{c.lead}</p>
+      <ul class="hero__meta">
+        <li><Icon name="pin" />{c.where}</li>
+        <li><Icon name="clock" />{c.when}</li>
+      </ul>
+      <div class="hero__actions">
+        <a class="btn" href={contact.phoneHref}><Icon name="phone" />{t.call}: {contact.phone}</a>
+        <a class="btn btn--light" href={`mailto:${contact.email}`}><Icon name="mail" />{t.write}</a>
+      </div>
+    </div>
+
+    <div class="hero__photo">
+      <img class="bird float" src="/img/bird-cloud.webp" width="106" height="140" alt="" />
+      <div class="photo-cloud">
+        <div class="photo-cloud__top"></div>
+        <div class="photo-cloud__body">
+          <div class="slider" data-slider aria-roledescription="carousel" aria-label={c.gallery.title}>
+            {hero.map((p, i) => (
+              <figure class={`slider__slide${i === 0 ? " is-active" : ""}`} aria-hidden={i === 0 ? undefined : "true"}>
+                <img
+                  src={p.lg}
+                  srcset={`${p.sm} ${p.smw}w, ${p.lg} ${p.w}w`}
+                  sizes="(max-width: 999px) 92vw, 560px"
+                  width={p.w}
+                  height={p.h}
+                  alt={p.title}
+                  lang="en"
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchpriority={i === 0 ? "high" : undefined}
+                  style={p.h > p.w ? "object-position: 50% 30%" : undefined}
+                />
+              </figure>
+            ))}
+            <div class="slider__controls">
+              <button class="round-btn" type="button" data-prev aria-label={t.prev}><Icon name="left" /></button>
+              <button class="round-btn" type="button" data-next aria-label={t.next}><Icon name="right" /></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- three coloured cards with the ladybug and the butterfly, as on the old home page -->
+  <section class="wrap" aria-label={lang === "pl" ? "Najważniejsze informacje" : "Key facts"}>
+    <div class="cards">
+      {c.facts.map((f, i) => (
+        <div class={`card ${["card--yellow", "card--olive", "card--orange"][i]}`}>
+          {i === 0 && <img class="ladybug crawl" src="/img/ladybug.webp" width="63" height="37" alt="" />}
+          {i === 1 && <img class="butterfly float" src="/img/butterfly.webp" width="65" height="57" alt="" />}
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ABOUT: white cloud page like the old inner pages, tree on the side -->
+  <section id="o-nas" class="section wrap" aria-labelledby="about-title">
+    <div class="about">
+      <div class="cloud-panel">
+        <div class="cloud-panel__body">
+          <h2 id="about-title">{c.about.title}</h2>
+          {c.about.paragraphs.map((p) => <p>{p}</p>)}
+          <p class="about__quote">{c.about.quote}</p>
+        </div>
+      </div>
+      <img class="about__tree" src="/img/tree.webp" width="640" height="837" alt="" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section id="metoda" class="section wrap" aria-labelledby="method-title">
+    <div class="section__head">
+      <h2 id="method-title">{c.method.title}</h2>
+      <p>{c.method.intro}</p>
+    </div>
+    <div class="method">
+      <div>
+        <p class="subhead">{c.method.programsTitle}</p>
+        <ul class="programs">
+          {c.method.programs.map((p) => (
+            <li><strong>{p.name}</strong>{p.text}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <div class="note-box">
+          <h3>{c.method.natureTitle}</h3>
+          <p>{c.method.nature}</p>
+        </div>
+        <p class="subhead">{c.method.clubsTitle}</p>
+        <ul class="chips">
+          {c.method.clubs.map((club) => <li>{club}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAILY SCHEDULE: this menu item led nowhere on the old site -->
+  <section id="rozklad-dnia" class="section wrap" aria-labelledby="day-title">
+    <div class="section__head">
+      <h2 id="day-title">{c.day.title}</h2>
+      <p>{c.day.intro}</p>
+    </div>
+    <div class="sheet" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label={c.day.title}>
+        {c.day.tabs.map((label, i) => (
+          <button class="tabs__tab" type="button" role="tab" id={`day-tab-${i}`} aria-controls={`day-panel-${i}`} aria-selected={i === 0 ? "true" : "false"}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {schedule[lang].map((slots, i) => (
+        <div class="tabs__panel" role="tabpanel" id={`day-panel-${i}`} aria-labelledby={`day-tab-${i}`}>
+          <h3 class="visually-hidden">{c.day.tabs[i]}</h3>
+          <ol class="timeline">
+            {slots.map((s) => (
+              <li class={s.meal ? "meal" : undefined}>
+                <time>{s.time}</time>
+                <div>
+                  <strong>{s.title}</strong>
+                  {s.text && <span>{s.text}</span>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FOOD: the old site showed the menu as a screenshot -->
+  <section id="zywienie" class="section wrap" aria-labelledby="food-title">
+    <div class="food">
+      <div>
+        <h2 id="food-title">{c.food.title}</h2>
+        {c.food.text.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="sheet" data-tabs>
+        <p class="subhead">{c.food.menuTitle}</p>
+        <div class="tabs__list" role="tablist" aria-label={c.food.menuTitle}>
+          {m.days.map((d, i) => (
+            <button class="tabs__tab" type="button" role="tab" id={`menu-tab-${i}`} aria-controls={`menu-panel-${i}`} aria-selected={i === 0 ? "true" : "false"}>
+              {d}
+            </button>
+          ))}
+        </div>
+        {m.rows.map((day, i) => (
+          <div class="tabs__panel" role="tabpanel" id={`menu-panel-${i}`} aria-labelledby={`menu-tab-${i}`}>
+            <h3 class="visually-hidden">{m.days[i]}</h3>
+            <ul class="menu-day">
+              {day.map((dish, k) => (
+                <li><b>{m.meals[k]}</b><span>{dish}</span></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <a class="menu-download" href="/media/menu.doc" download>{c.food.menuDownload}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEES -->
+  <section id="oplaty" class="section wrap" aria-labelledby="fees-title">
+    <div class="section__head">
+      <h2 id="fees-title">{c.fees.title}</h2>
+    </div>
+    <div class="prices">
+      {c.fees.cards.map((f) => (
+        <div class="price">
+          <p class="price__label">{f.label}</p>
+          <p class="price__amount">{f.amount}</p>
+          <p class="price__note">{f.note}</p>
+        </div>
+      ))}
+    </div>
+    <div class="included">
+      <div>
+        <p class="subhead">{c.fees.includedTitle}</p>
+        <ul class="checklist">
+          {c.fees.included.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="note-box">
+        <h3>{c.fees.extraTitle}</h3>
+        <p>{c.fees.extra}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY teaser -->
+  <section id="galeria" class="section wrap" aria-labelledby="gallery-title">
+    <div class="section__head">
+      <h2 id="gallery-title">{c.gallery.title}</h2>
+      <p>{c.gallery.intro}</p>
+    </div>
+    <PhotoGrid photos={teaser} class="photo-grid--4" />
+    <a class="link-arrow" href={routes[lang].gallery}>{t.seeGallery} ({allPhotos.length})</a>
+  </section>
+
+  <!-- NEWS -->
+  <section id="aktualnosci" class="section wrap" aria-labelledby="news-title">
+    <div class="section__head">
+      <h2 id="news-title">{c.news.title}</h2>
+      <p>{c.news.intro}</p>
+    </div>
+    <ul class="posts">
+      {latest.map((post) => <li><PostCard post={post} lang={lang} /></li>)}
+    </ul>
+    <a class="link-arrow" href={routes[lang].news}>{t.allPosts} ({posts.length})</a>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="kontakt" class="section wrap" aria-labelledby="contact-title">
+    <div class="cloud-panel">
+      <div class="cloud-panel__body">
+        <h2 id="contact-title">{c.contactSection.title}</h2>
+        <div class="contact">
+          <div>
+            <p>{c.contactSection.intro}</p>
+            <ul class="contact-list">
+              <li><span class="ico"><Icon name="pin" /></span><span><small>{c.contactSection.address}</small><b>{contact.street}, {contact.city} ({contact.district})</b></span></li>
+              <li><span class="ico"><Icon name="phone" /></span><span><small>{c.contactSection.phone}</small><a href={contact.phoneHref}>{contact.phone}</a></span></li>
+              <li><span class="ico"><Icon name="mail" /></span><span><small>{c.contactSection.email}</small><a href={`mailto:${contact.email}`}>{contact.email}</a></span></li>
+              <li><span class="ico"><Icon name="clock" /></span><span><small>{c.contactSection.hours}</small><b>{c.contactSection.hoursValue}</b></span></li>
+            </ul>
+            <div class="social">
+              <a href={contact.facebook} rel="noopener"><Icon name="facebook" />Facebook</a>
+              <a href={contact.instagram} rel="noopener"><Icon name="instagram" />Instagram</a>
+            </div>
+          </div>
+          <div class="map">
+            <div>
+              <Icon name="pin" class="map__pin" />
+              <p class="map__address">{contact.street}<br />{contact.city}</p>
+              <button class="btn btn--sky" type="button" data-map={contact.mapsEmbed} data-title={`${contact.street}, ${contact.city}`}>{t.showMap}</button>
+              <p class="map__note">{t.mapNote} <a href={contact.mapsLink} rel="noopener">{t.openMaps}</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

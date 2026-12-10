@@ -1,0 +1,516 @@
+[
+ {
+  "id": "everyday-life",
+  "name": {
+   "pl": "Z życia przedszkola",
+   "en": "Everyday life"
+  },
+  "items": [
+   {
+    "sm": "/media/galeria/20663803_509259382799762_895412483893905-sm.webp",
+    "lg": "/media/galeria/20663803_509259382799762_895412483893905-lg.webp",
+    "w": 960,
+    "h": 720,
+    "smw": 640,
+    "title": "fun in the sun"
+   },
+   {
+    "sm": "/media/galeria/20992774_514478018944565_486629558149819-sm.webp",
+    "lg": "/media/galeria/20992774_514478018944565_486629558149819-lg.webp",
+    "w": 539,
+    "h": 960,
+    "smw": 539,
+    "title": "let's go fishing"
+   },
+   {
+    "sm": "/media/galeria/21764839_529551524103881_757943317766720-sm.webp",
+    "lg": "/media/galeria/21764839_529551524103881_757943317766720-lg.webp",
+    "w": 720,
+    "h": 960,
+    "smw": 640,
+    "title": "learning about mushrooms"
+   },
+   {
+    "sm": "/media/galeria/22046063_531448720580828_885898115702062-sm.webp",
+    "lg": "/media/galeria/22046063_531448720580828_885898115702062-lg.webp",
+    "w": 960,
+    "h": 720,
+    "smw": 640,
+    "title": "visiting a fire station"
+   },
+   {
+    "sm": "/media/galeria/22140779_533521273706906_757784231702373-sm.webp",
+    "lg": "/media/galeria/22140779_533521273706906_757784231702373-lg.webp",
+    "w": 960,
+    "h": 720,
+    "smw": 640,
+    "title": "at the pumpkin patch"
+   },
+   {
+    "sm": "/media/galeria/22050329_532527323806301_473831069529560-sm.webp",
+    "lg": "/media/galeria/22050329_532527323806301_473831069529560-lg.webp",
+    "w": 960,
+    "h": 540,
+    "smw": 640,
+    "title": "buying fruits for the fruit salad"
+   },
+   {
+    "sm": "/media/galeria/22228135_532871470438553_209394222205255-sm.webp",
+    "lg": "/media/galeria/22228135_532871470438553_209394222205255-lg.webp",
+    "w": 960,
+    "h": 720,
+    "smw": 640,
+    "title": "plum tart-yum, yum"
+   },
+   {
+    "sm": "/media/galeria/28168803_598367893888910_226078300880817-sm.webp",
+    "lg": "/media/galeria/28168803_598367893888910_226078300880817-lg.webp",
+    "w": 720,
+    "h": 960,
+    "smw": 640,
+    "title": "fun with hoops"
+   },
+   {
+    "sm": "/media/galeria/28379154_600868023638897_542789235135003-sm.webp",
+    "lg": "/media/galeria/28379154_600868023638897_542789235135003-lg.webp",
+    "w": 720,
+    "h": 960,
+    "smw": 640,
+    "title": "shadow theater"
+   },
+   {
+    "sm": "/media/galeria/28379522_604737886585244_728105821854122-sm.webp",
+    "lg": "/media/galeria/28379522_604737886585244_728105821854122-lg.webp",
+    "w": 960,
+    "h": 720,
+    "smw": 640,
+    "title": "learning about art"
+   },
+   {
+    "sm": "/media/galeria/28276690_602460896812943_357224374866239-sm.webp",
+    "lg": "/media/galeria/28276690_602460896812943_357224374866239-lg.webp",
+    "w": 720,
+    "h": 960,
+    "smw": 640,
+    "title": "at the local library"
+   },
+   {
+    "sm": "/media/galeria/29542702_617901855268847_707630008385485-sm.webp",
+    "lg": "/media/galeria/29542702_617901855268847_707630008385485-lg.webp",
+    "w": 960,
+    "h": 720,
+    "smw": 640,
+    "title": "having fun painting"
+   },
+   {
+    "sm": "/media/galeria/29357043_614273792298320_126233605849852-sm.webp",
+    "lg": "/media/galeria/29357043_614273792298320_126233605849852-lg.webp",
+    "w": 720,
+    "h": 960,
+    "smw": 640,
+    "title": "little gardeners"
+   },
+   {
+    "sm": "/media/galeria/slime-sm.webp",
+    "lg": "/media/galeria/slime-lg.webp",
+    "w": 720,
+    "h": 960,
+    "smw": 640,
+    "title": "making slime"
+   },
+   {
+    "sm": "/media/galeria/20246065_501147430277624_876760231762201-sm.webp",
+    "lg": "/media/galeria/20246065_501147430277624_876760231762201-lg.webp",
+    "w": 960,
+    "h": 720,
+    "smw": 640,
+    "title": ""
+   },
+   {
+    "sm": "/media/galeria/25158139_564071877318512_319387526105077-sm.webp",
+    "lg": "/media/galeria/25158139_564071877318512_319387526105077-lg.webp",
+    "w": 720,
+    "h": 960,
+    "smw": 640,
+    "title": ""
+   },
+   {
+    "sm": "/media/galeria/34434395_654504724941893_529810663940712-sm.webp",
+    "lg": "/media/galeria/34434395_654504724941893_529810663940712-lg.webp",
+    "w": 960,
+    "h": 720,
+    "smw": 640,
+    "title": "feeding chickens"
+   },
+   {
+    "sm": "/media/galeria/jumbo-snowflakes-sm.webp",
+    "lg": "/media/galeria/jumbo-snowflakes-lg.webp",
+    "w": 720,
+    "h": 960,
+    "smw": 640,
+    "title": "making jumbo snowflakes"
+   },
+   {
+    "sm": "/media/galeria/20992826_514474828944884_748890309926432-sm.webp",
+    "lg": "/media/galeria/20992826_514474828944884_748890309926432-lg.webp",
+    "w": 720,
+    "h": 960,
+    "smw": 640,
+    "title": ""
+   },
+   {
+    "sm": "/media/galeria/P1010082-sm.webp",
+    "lg": "/media/galeria/P1010082-lg.webp",
+    "w": 800,
+    "h": 600,
+    "smw": 640,
+    "title": ""
+   },
+   {
+    "sm": "/media/galeria/P1010119-sm.webp",
+    "lg": "/media/galeria/P1010119-lg.webp",
+    "w": 800,
+    "h": 1066,
+    "smw": 640,
+    "title": ""
+   },
+   {
+    "sm": "/media/galeria/P1010123-sm.webp",
+    "lg": "/media/galeria/P1010123-lg.webp",
+    "w": 800,
+    "h": 600,
+    "smw": 640,
+    "title": ""
+   },
+   {
+    "sm": "/media/galeria/IMG_0946_800x600-sm.webp",
+    "lg": "/media/galeria/IMG_0946_800x600-lg.webp",
+    "w": 800,
+    "h": 600,
+    "smw": 640,
+    "title": "making lollipops"
+   },
+   {
+    "sm": "/media/galeria/IMG_8737_800x600-sm.webp",
+    "lg": "/media/galeria/IMG_8737_800x600-lg.webp",
+    "w": 800,
+    "h": 533,
+    "smw": 640,
+    "title": "long ago home appliances"
+   },
+   {
+    "sm": "/media/galeria/P1040763_800x600-sm.webp",
+    "lg": "/media/galeria/P1040763_800x600-lg.webp",
+    "w": 800,
+    "h": 600,
+    "smw": 640,
+    "title": "visiting a shoemaker"
+   },
+   {
+    "sm": "/media/galeria/P1050219-e1363870255952-sm.webp",
+    "lg": "/media/galeria/P1050219-e1363870255952-lg.webp",
+    "w": 450,
+    "h": 600,
+    "smw": 450,
+    "title": "farewell to winter"
+   },
+   {
+    "sm": "/media/galeria/IMG_6243_800x600-1-sm.webp",
+    "lg": "/media/galeria/IMG_6243_800x600-1-lg.webp",
+    "w": 800,
+    "h": 533,
+    "smw": 640,
+    "title": "mother's day"
+   },
+   {
+    "sm": "/media/galeria/forest-sm.webp",
+    "lg": "/media/galeria/forest-lg.webp",
+    "w": 960,
+    "h": 720,
+    "smw": 640,
+    "title": "trip to the forest"
+   },
+   {
+    "sm": "/media/galeria/42210169_749547258770972_228806168998943-sm.webp",
+    "lg": "/media/galeria/42210169_749547258770972_228806168998943-lg.webp",
+    "w": 950,
+    "h": 852,
+    "smw": 640,
+    "title": "in the bakery"
+   },
+   {
+    "sm": "/media/galeria/shadow-theater-sm.webp",
+    "lg": "/media/galeria/shadow-theater-lg.webp",
+    "w": 960,
+    "h": 720,
+    "smw": 640,
+    "title": "shadow theater"
+   },
+   {
+    "sm": "/media/galeria/zoology-lesson-copy-sm.webp",
+    "lg": "/media/galeria/zoology-lesson-copy-lg.webp",
+    "w": 960,
+    "h": 720,
+    "smw": 640,
+    "title": "zoology lesson"
+   },
+   {
+    "sm": "/media/galeria/birdfeeders-sm.webp",
+    "lg": "/media/galeria/birdfeeders-lg.webp",
+    "w": 960,
+    "h": 720,
+    "smw": 640,
+    "title": "making birdfeeders"
+   },
+   {
+    "sm": "/media/galeria/making-salad-sm.webp",
+    "lg": "/media/galeria/making-salad-lg.webp",
+    "w": 524,
+    "h": 450,
+    "smw": 524,
+    "title": "making a vegetable salad"
+   },
+   {
+    "sm": "/media/galeria/international-kindergarten-sm.webp",
+    "lg": "/media/galeria/international-kindergarten-lg.webp",
+    "w": 305,
+    "h": 436,
+    "smw": 305,
+    "title": "International Kindergarten"
+   },
+   {
+    "sm": "/media/galeria/birds-copy-sm.webp",
+    "lg": "/media/galeria/birds-copy-lg.webp",
+    "w": 534,
+    "h": 363,
+    "smw": 534,
+    "title": "plasticine bird"
+   },
+   {
+    "sm": "/media/galeria/grandparents--sm.webp",
+    "lg": "/media/galeria/grandparents--lg.webp",
+    "w": 720,
+    "h": 960,
+    "smw": 640,
+    "title": ""
+   },
+   {
+    "sm": "/media/galeria/theater-performance-sm.webp",
+    "lg": "/media/galeria/theater-performance-lg.webp",
+    "w": 960,
+    "h": 720,
+    "smw": 640,
+    "title": "theater performance"
+   },
+   {
+    "sm": "/media/galeria/A-non-Newtonian-fluid3-sm.webp",
+    "lg": "/media/galeria/A-non-Newtonian-fluid3-lg.webp",
+    "w": 781,
+    "h": 385,
+    "smw": 640,
+    "title": "a non-Newtonian fluid"
+   },
+   {
+    "sm": "/media/galeria/gingerbread-cookies1-sm.webp",
+    "lg": "/media/galeria/gingerbread-cookies1-lg.webp",
+    "w": 720,
+    "h": 960,
+    "smw": 640,
+    "title": "making gingerbread cookies"
+   },
+   {
+    "sm": "/media/galeria/Screen-Shot-2019-01-22-at-16.54.34-sm.webp",
+    "lg": "/media/galeria/Screen-Shot-2019-01-22-at-16.54.34-lg.webp",
+    "w": 597,
+    "h": 460,
+    "smw": 597,
+    "title": "filharmonic concert"
+   },
+   {
+    "sm": "/media/galeria/christmas-cards-sm.webp",
+    "lg": "/media/galeria/christmas-cards-lg.webp",
+    "w": 857,
+    "h": 561,
+    "smw": 640,
+    "title": "mailing christmas cards"
+   },
+   {
+    "sm": "/media/galeria/IMG_5688-1024x768-sm.webp",
+    "lg": "/media/galeria/IMG_5688-1024x768-lg.webp",
+    "w": 1024,
+    "h": 768,
+    "smw": 640,
+    "title": ""
+   },
+   {
+    "sm": "/media/galeria/Santas-visit-sm.webp",
+    "lg": "/media/galeria/Santas-visit-lg.webp",
+    "w": 735,
+    "h": 700,
+    "smw": 640,
+    "title": "Santa's visit"
+   },
+   {
+    "sm": "/media/galeria/salt-dough-vegetables-sm.webp",
+    "lg": "/media/galeria/salt-dough-vegetables-lg.webp",
+    "w": 530,
+    "h": 510,
+    "smw": 530,
+    "title": "salt dough vegetables"
+   },
+   {
+    "sm": "/media/galeria/christmas-decorations-sm.webp",
+    "lg": "/media/galeria/christmas-decorations-lg.webp",
+    "w": 905,
+    "h": 474,
+    "smw": 640,
+    "title": "christmas decorations"
+   },
+   {
+    "sm": "/media/galeria/IMG_5507-1024x768-sm.webp",
+    "lg": "/media/galeria/IMG_5507-1024x768-lg.webp",
+    "w": 1024,
+    "h": 768,
+    "smw": 640,
+    "title": "Z magią na wesoło"
+   },
+   {
+    "sm": "/media/galeria/Screen-Shot-2019-02-01-at-16.31.57-sm.webp",
+    "lg": "/media/galeria/Screen-Shot-2019-02-01-at-16.31.57-lg.webp",
+    "w": 815,
+    "h": 548,
+    "smw": 640,
+    "title": "having fun with colors"
+   },
+   {
+    "sm": "/media/galeria/51337000_830069900718707_722520688686006-sm.webp",
+    "lg": "/media/galeria/51337000_830069900718707_722520688686006-lg.webp",
+    "w": 720,
+    "h": 960,
+    "smw": 640,
+    "title": ""
+   },
+   {
+    "sm": "/media/galeria/51022112_830070294052001_158937564743467-sm.webp",
+    "lg": "/media/galeria/51022112_830070294052001_158937564743467-lg.webp",
+    "w": 720,
+    "h": 960,
+    "smw": 640,
+    "title": "rhyming pairs"
+   },
+   {
+    "sm": "/media/galeria/51059119_830070200718677_582514450725076-sm.webp",
+    "lg": "/media/galeria/51059119_830070200718677_582514450725076-lg.webp",
+    "w": 720,
+    "h": 960,
+    "smw": 640,
+    "title": ""
+   },
+   {
+    "sm": "/media/galeria/50827948_824859001239797_183299022114311-sm.webp",
+    "lg": "/media/galeria/50827948_824859001239797_183299022114311-lg.webp",
+    "w": 720,
+    "h": 960,
+    "smw": 640,
+    "title": "making bird feeders"
+   },
+   {
+    "sm": "/media/galeria/Screen-Shot-2019-01-29-at-15.24.10-sm.webp",
+    "lg": "/media/galeria/Screen-Shot-2019-01-29-at-15.24.10-lg.webp",
+    "w": 422,
+    "h": 533,
+    "smw": 422,
+    "title": "winter is wonderful"
+   },
+   {
+    "sm": "/media/galeria/Screen-Shot-2019-01-22-at-12.43.32-sm.webp",
+    "lg": "/media/galeria/Screen-Shot-2019-01-22-at-12.43.32-lg.webp",
+    "w": 423,
+    "h": 685,
+    "smw": 423,
+    "title": "in the country"
+   },
+   {
+    "sm": "/media/galeria/zabawy-sm.webp",
+    "lg": "/media/galeria/zabawy-lg.webp",
+    "w": 833,
+    "h": 329,
+    "smw": 640,
+    "title": ""
+   },
+   {
+    "sm": "/media/galeria/snow-queen-sm.webp",
+    "lg": "/media/galeria/snow-queen-lg.webp",
+    "w": 960,
+    "h": 720,
+    "smw": 640,
+    "title": "snow queen"
+   },
+   {
+    "sm": "/media/galeria/post-office-sm.webp",
+    "lg": "/media/galeria/post-office-lg.webp",
+    "w": 720,
+    "h": 960,
+    "smw": 640,
+    "title": "post office visit"
+   },
+   {
+    "sm": "/media/galeria/IMG_0594-sm.webp",
+    "lg": "/media/galeria/IMG_0594-lg.webp",
+    "w": 640,
+    "h": 480,
+    "smw": 640,
+    "title": ""
+   },
+   {
+    "sm": "/media/galeria/Screen-Shot-2019-02-07-at-17.42.06-sm.webp",
+    "lg": "/media/galeria/Screen-Shot-2019-02-07-at-17.42.06-lg.webp",
+    "w": 471,
+    "h": 401,
+    "smw": 471,
+    "title": ""
+   },
+   {
+    "sm": "/media/galeria/51411451_1969362350035335_23204879586348-sm.webp",
+    "lg": "/media/galeria/51411451_1969362350035335_23204879586348-lg.webp",
+    "w": 640,
+    "h": 480,
+    "smw": 640,
+    "title": "Learning patterns is fun!"
+   }
+  ]
+ },
+ {
+  "id": "theatre",
+  "name": {
+   "pl": "Teatrzyki",
+   "en": "Theatre"
+  },
+  "items": [
+   {
+    "sm": "/media/galeria/P1010204-sm.webp",
+    "lg": "/media/galeria/P1010204-lg.webp",
+    "w": 800,
+    "h": 600,
+    "smw": 640,
+    "title": ""
+   },
+   {
+    "sm": "/media/galeria/PA010056-sm.webp",
+    "lg": "/media/galeria/PA010056-lg.webp",
+    "w": 800,
+    "h": 600,
+    "smw": 640,
+    "title": ""
+   },
+   {
+    "sm": "/media/galeria/PA010062-sm.webp",
+    "lg": "/media/galeria/PA010062-lg.webp",
+    "w": 800,
+    "h": 600,
+    "smw": 640,
+    "title": ""
+   }
+  ]
+ }
+]
