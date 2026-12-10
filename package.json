@@ -10,7 +10,7 @@
     "astro": "astro"
   },
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.12 <25"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

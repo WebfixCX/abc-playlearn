@@ -6,112 +6,117 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/site",
+      "source": "/site/",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/site/blog/page/:n",
+      "source": "/site/blog/page/(.*)",
       "destination": "/aktualnosci/",
       "permanent": true
     },
     {
-      "source": "/site/category/:path*",
+      "source": "/site/category/(.*)",
       "destination": "/aktualnosci/",
       "permanent": true
     },
     {
-      "source": "/site/feed",
+      "source": "/site/feed/(.*)",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/site/o-nas",
+      "source": "/site/feed/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/site/o-nas/",
       "destination": "/#o-nas",
       "permanent": true
     },
     {
-      "source": "/site/metoda-nauczania",
+      "source": "/site/metoda-nauczania/",
       "destination": "/#metoda",
       "permanent": true
     },
     {
-      "source": "/site/zywienie",
+      "source": "/site/zywienie/",
       "destination": "/#zywienie",
       "permanent": true
     },
     {
-      "source": "/site/oplaty",
+      "source": "/site/oplaty/",
       "destination": "/#oplaty",
       "permanent": true
     },
     {
-      "source": "/site/dzieci-3-letnie",
+      "source": "/site/dzieci-3-letnie/",
       "destination": "/#rozklad-dnia",
       "permanent": true
     },
     {
-      "source": "/site/dzieci-5-6-letnie",
+      "source": "/site/dzieci-5-6-letnie/",
       "destination": "/#rozklad-dnia",
       "permanent": true
     },
     {
-      "source": "/site/kontakt",
+      "source": "/site/kontakt/",
       "destination": "/#kontakt",
       "permanent": true
     },
     {
-      "source": "/site/galeria",
+      "source": "/site/galeria/",
       "destination": "/galeria/",
       "permanent": true
     },
     {
-      "source": "/site/blog",
+      "source": "/site/blog/",
       "destination": "/aktualnosci/",
       "permanent": true
     },
     {
-      "source": "/site/calendar",
+      "source": "/site/calendar/",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/site/cookie-policy",
+      "source": "/site/cookie-policy/",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/site/sample-page",
+      "source": "/site/sample-page/",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/site/482-2",
+      "source": "/site/482-2/",
       "destination": "/aktualnosci/a-trip-to-the-chocolate-factory/",
       "permanent": true
     },
     {
-      "source": "/site/hocus-pocus",
+      "source": "/site/hocus-pocus/",
       "destination": "/aktualnosci/hokus-pokus-z-magia-na-wesolo/",
       "permanent": true
     },
     {
-      "source": "/site/once-upon-a-time-saturday-club",
+      "source": "/site/once-upon-a-time-saturday-club/",
       "destination": "/aktualnosci/saturday-club/",
       "permanent": true
     },
     {
-      "source": "/site/saturday-club-zajecia-w-naszym-przedszkolu-w-sobotnie-poranki-w-jezyku-angielskim-dla-wszystkich-chetnych-dzieci",
+      "source": "/site/saturday-club-zajecia-w-naszym-przedszkolu-w-sobotnie-poranki-w-jezyku-angielskim-dla-wszystkich-chetnych-dzieci/",
       "destination": "/aktualnosci/saturday-club/",
       "permanent": true
     },
     {
-      "source": "/site/wp-content/:path*",
+      "source": "/site/wp-content/(.*)",
       "destination": "/",
       "permanent": false
     },
     {
-      "source": "/site/:slug",
+      "source": "/site/:slug/",
       "destination": "/aktualnosci/:slug/",
       "permanent": true
     }
