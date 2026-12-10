@@ -1,0 +1,22 @@
+---
+import InnerPage from "./InnerPage.astro";
+import PhotoGrid from "./PhotoGrid.astro";
+import gallery from "../data/gallery.json";
+import { home, type Lang } from "../data/site";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = home[lang].about;
+const all = gallery.flatMap((a) => a.items);
+const photos = [4, 9, 30].map((i) => all[i]);
+---
+<InnerPage lang={lang} page="about" title={c.title} description={c.paragraphs[0]}>
+  <div class="prose">
+    {c.paragraphs.map((p) => <p>{p}</p>)}
+  </div>
+  <p class="about__quote">{c.quote}</p>
+  <PhotoGrid photos={photos} class="photo-grid--3" />
+  <img slot="aside" class="about__tree" src="/img/tree.webp" width="640" height="837" alt="" loading="lazy" />
+</InnerPage>

@@ -22,33 +22,57 @@ export const contact = {
   mapsEmbed: "https://maps.google.com/maps?q=Genewska%2027%2C%20Warszawa&z=16&output=embed",
 };
 
-export const routes = {
-  pl: { home: "/", gallery: "/galeria/", news: "/aktualnosci/" },
-  en: { home: "/en/", gallery: "/en/gallery/", news: "/en/news/" },
-} as const;
+export type PageKey = "home" | "about" | "method" | "food" | "fees" | "day" | "gallery" | "news" | "contact";
+
+/** One URL per page, as on the old site (each menu item is its own page). */
+export const routes: Record<Lang, Record<PageKey, string>> = {
+  pl: {
+    home: "/",
+    about: "/o-nas/",
+    method: "/metoda-nauczania/",
+    food: "/zywienie/",
+    fees: "/oplaty/",
+    day: "/rozklad-dnia/",
+    gallery: "/galeria/",
+    news: "/aktualnosci/",
+    contact: "/kontakt/",
+  },
+  en: {
+    home: "/en/",
+    about: "/en/about/",
+    method: "/en/teaching/",
+    food: "/en/meals/",
+    fees: "/en/fees/",
+    day: "/en/daily-schedule/",
+    gallery: "/en/gallery/",
+    news: "/en/news/",
+    contact: "/en/contact/",
+  },
+};
 
 export const postUrl = (lang: Lang, id: string) => `${routes[lang].news}${id}/`;
 
-export const nav: Record<Lang, { id: string; label: string }[]> = {
+/** Menu in the order of the old site. */
+export const nav: Record<Lang, { key: PageKey; label: string }[]> = {
   pl: [
-    { id: "o-nas", label: "O nas" },
-    { id: "metoda", label: "Metoda" },
-    { id: "rozklad-dnia", label: "Rozkład dnia" },
-    { id: "zywienie", label: "Żywienie" },
-    { id: "oplaty", label: "Opłaty" },
-    { id: "galeria", label: "Galeria" },
-    { id: "aktualnosci", label: "Aktualności" },
-    { id: "kontakt", label: "Kontakt" },
+    { key: "about", label: "O nas" },
+    { key: "method", label: "Metoda" },
+    { key: "food", label: "Żywienie" },
+    { key: "fees", label: "Opłaty" },
+    { key: "day", label: "Rozkład dnia" },
+    { key: "gallery", label: "Galeria" },
+    { key: "news", label: "Aktualności" },
+    { key: "contact", label: "Kontakt" },
   ],
   en: [
-    { id: "o-nas", label: "About us" },
-    { id: "metoda", label: "Teaching" },
-    { id: "rozklad-dnia", label: "Our day" },
-    { id: "zywienie", label: "Meals" },
-    { id: "oplaty", label: "Fees" },
-    { id: "galeria", label: "Gallery" },
-    { id: "aktualnosci", label: "News" },
-    { id: "kontakt", label: "Contact" },
+    { key: "about", label: "About us" },
+    { key: "method", label: "Teaching" },
+    { key: "food", label: "Meals" },
+    { key: "fees", label: "Fees" },
+    { key: "day", label: "Our day" },
+    { key: "gallery", label: "Gallery" },
+    { key: "news", label: "News" },
+    { key: "contact", label: "Contact" },
   ],
 };
 
@@ -66,6 +90,7 @@ export const ui = {
     otherLangLabel: "English version",
     call: "Zadzwoń",
     write: "Napisz",
+    stickyNav: "Menu (przypięte)",
     homeLabel: "ABC Play & Learn – strona główna",
     prev: "Poprzednie zdjęcie",
     next: "Następne zdjęcie",
@@ -106,6 +131,7 @@ export const ui = {
     otherLangLabel: "Wersja polska",
     call: "Call us",
     write: "Email us",
+    stickyNav: "Menu (pinned)",
     homeLabel: "ABC Play & Learn – home page",
     prev: "Previous photo",
     next: "Next photo",
@@ -144,10 +170,22 @@ export const home = {
     where: "ul. Genewska 27, Warszawa",
     when: "pon.–pt. 7:30–18:00",
     facts: [
-      { title: "Angielski cały dzień", text: "Nauczycielki mówią do dzieci po angielsku w codziennych sytuacjach. Obok pracują nauczyciele znający polski." },
-      { title: "4 posiłki dziennie", text: "Gotowane na miejscu, porcje bez limitu, owoce między śniadaniem a obiadem. Uwzględniamy diety." },
-      { title: "Otwarte 7:30–18:00", text: "Przez 12 miesięcy w roku. Klubiki popołudniowe i wycieczki są w cenie czesnego." },
-    ],
+      { title: "Angielski cały dzień", text: "Nauczycielki mówią do dzieci po angielsku w codziennych sytuacjach. Obok pracują nauczyciele znający polski.", page: "method", link: "Metoda nauczania" },
+      { title: "4 posiłki dziennie", text: "Gotowane na miejscu, porcje bez limitu, owoce między śniadaniem a obiadem. Uwzględniamy diety.", page: "food", link: "Jadłospis" },
+      { title: "Otwarte 7:30–18:00", text: "Przez 12 miesięcy w roku. Klubiki popołudniowe i wycieczki są w cenie czesnego.", page: "day", link: "Rozkład dnia" },
+    ] as { title: string; text: string; page: PageKey; link: string }[],
+    welcome: {
+      title: "Witamy w ABC Play & Learn",
+      text: [
+        "Każde małe dziecko ma niezwykły dar: wrodzoną zdolność do nauczenia się języków, które je otaczają. U nas angielski towarzyszy dzieciom przez cały dzień, w nauce, w zabawie i przy stole.",
+        "Obok nauczycielek anglojęzycznych pracują nauczyciele znający polski, zawsze uśmiechnięci i gotowi do pomocy. Słoneczne sale, kolorowe mebelki i dużo zabawek w zasięgu ręki.",
+      ],
+      more: "Więcej o nas",
+    },
+    visit: {
+      title: "Zapraszamy na wizytę",
+      text: "Zadzwoń albo napisz, a umówimy się na spotkanie. Pokażemy sale i ogródek, opowiemy, jak wygląda dzień w przedszkolu.",
+    },
     about: {
       title: "O nas",
       paragraphs: [
@@ -226,10 +264,22 @@ export const home = {
     where: "Genewska 27, Warsaw",
     when: "Mon–Fri 7:30–18:00",
     facts: [
-      { title: "English all day", text: "Our teachers speak English to the children in everyday situations, with Polish-speaking teachers alongside them." },
-      { title: "4 meals a day", text: "Cooked on site, unlimited portions, fresh fruit between breakfast and lunch. Special diets welcome." },
-      { title: "Open 7:30–18:00", text: "12 months a year. Afternoon clubs and trips are included in the monthly fee." },
-    ],
+      { title: "English all day", text: "Our teachers speak English to the children in everyday situations, with Polish-speaking teachers alongside them.", page: "method", link: "How we teach" },
+      { title: "4 meals a day", text: "Cooked on site, unlimited portions, fresh fruit between breakfast and lunch. Special diets welcome.", page: "food", link: "Sample menu" },
+      { title: "Open 7:30–18:00", text: "12 months a year. Afternoon clubs and trips are included in the monthly fee.", page: "day", link: "Our day" },
+    ] as { title: string; text: string; page: PageKey; link: string }[],
+    welcome: {
+      title: "Welcome to ABC Play & Learn",
+      text: [
+        "Every young child has an amazing gift: a natural ability to learn the languages around them. With us, children hear English all day long, while learning, playing and eating together.",
+        "Polish-speaking teachers work alongside our English-speaking teachers, always smiling and ready to help. Sunny rooms, colourful furniture and plenty of toys within easy reach.",
+      ],
+      more: "More about us",
+    },
+    visit: {
+      title: "Come and visit us",
+      text: "Call or email us to arrange a visit. We will show you our rooms and garden and tell you what a day at the kindergarten looks like.",
+    },
     about: {
       title: "About us",
       paragraphs: [

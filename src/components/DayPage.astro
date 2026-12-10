@@ -1,0 +1,39 @@
+---
+import InnerPage from "./InnerPage.astro";
+import { home, schedule, type Lang } from "../data/site";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = home[lang].day;
+// the old site had two pages, "dzieci 3-4 letnie" and "dzieci 5-6 letnie": each tab can be linked to with #dzieci-3-4 / #dzieci-5-6
+const hashes = ["dzieci-3-4", "dzieci-5-6"];
+---
+<InnerPage lang={lang} page="day" title={c.title} intro={c.intro}>
+  <div data-tabs>
+    <div class="tabs__list tabs__list--center" role="tablist" aria-label={c.title}>
+      {c.tabs.map((label, i) => (
+        <button class="tabs__tab" type="button" role="tab" id={`day-tab-${i}`} data-hash={hashes[i]} aria-controls={`day-panel-${i}`} aria-selected={i === 0 ? "true" : "false"}>
+          {label}
+        </button>
+      ))}
+    </div>
+    {schedule[lang].map((slots, i) => (
+      <div class="tabs__panel" role="tabpanel" id={`day-panel-${i}`} aria-labelledby={`day-tab-${i}`}>
+        <h2 class="visually-hidden">{c.tabs[i]}</h2>
+        <ol class="timeline">
+          {slots.map((s) => (
+            <li class={s.meal ? "meal" : undefined}>
+              <time>{s.time}</time>
+              <div>
+                <strong>{s.title}</strong>
+                {s.text && <span>{s.text}</span>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </div>
+</InnerPage>

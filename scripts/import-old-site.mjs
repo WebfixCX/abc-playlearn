@@ -132,6 +132,10 @@ async function decor() {
   const scene = path.join(THEME, "wrapper2x.png");
   await sharp(scene).extract({ left: 1402, top: 946, width: 938, height: 1227 }).resize({ width: 640 }).webp({ quality: 88, alphaQuality: 100 }).toFile(path.join(out, "tree.webp"));
   await sharp(scene).extract({ left: 310, top: 2220, width: 1580, height: 369 }).resize({ width: 1100 }).webp({ quality: 88, alphaQuality: 100 }).toFile(path.join(out, "pond.webp"));
+  // the two drawings that flipped in the old home page slider (cloud-shaped, bundled with the theme's slider plugin)
+  const slider = path.join(FILES, "site/wp-content/plugins/cp-wowslider/design/images");
+  await sharp(path.join(slider, "01.png")).webp({ quality: 88, alphaQuality: 100 }).toFile(path.join(out, "drawing-kids.webp"));
+  await sharp(path.join(slider, "02.png")).webp({ quality: 88, alphaQuality: 100 }).toFile(path.join(out, "drawing-family.webp"));
   // logo alone (without the cloud) for the footer and the social preview
   await sharp(path.join(FILES, "site/wp-content/uploads/2018/07/logo.jpg")).toFile(path.join(out, "logo-small.png"));
   console.log("decor: done");

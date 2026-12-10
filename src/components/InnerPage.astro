@@ -1,0 +1,31 @@
+---
+// Frame of every inner page, as on the old site: a white cloud with the page title in it.
+// An optional "aside" slot puts a picture next to the cloud (the tree on "O nas").
+import Base from "../layouts/Base.astro";
+import { routes, type Lang, type PageKey } from "../data/site";
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  title: string;
+  intro?: string;
+  description?: string;
+}
+const { lang, page, title, intro, description } = Astro.props;
+const other: Lang = lang === "pl" ? "en" : "pl";
+const hasAside = Astro.slots.has("aside");
+const desc = description ?? intro;
+---
+<Base lang={lang} title={title} description={desc && desc.length > 160 ? `${desc.slice(0, desc.lastIndexOf(" ", 155))}…` : desc} altPath={routes[other][page]}>
+  <div class:list={["wrap page", { "page--aside": hasAside }]}>
+    <div class="cloud-panel">
+      <div class="cloud-panel__body">
+        <h1>{title}</h1>
+        {intro && <p class="page-intro">{intro}</p>}
+        <slot />
+      </div>
+    </div>
+    {hasAside && <div class="page__aside"><slot name="aside" /></div>}
+  </div>
+  <slot name="after" />
+</Base>

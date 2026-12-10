@@ -12,12 +12,11 @@ interface Props {
   description?: string;
   /** URL of the same page in the other language */
   altPath: string;
-  isHome?: boolean;
   image?: string;
   jsonLd?: Record<string, unknown>;
 }
 
-const { lang, title, description, altPath, isHome = false, image = "/img/og.jpg", jsonLd } = Astro.props;
+const { lang, title, description, altPath, image = "/img/og.jpg", jsonLd } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === "pl" ? "en" : "pl";
 const pageTitle = title ? `${title} | ABC Play & Learn` : t.siteTitle;
@@ -27,7 +26,10 @@ const altUrl = new URL(altPath, Astro.site).href;
 const plUrl = lang === "pl" ? canonical : altUrl;
 const enUrl = lang === "en" ? canonical : altUrl;
 const home = routes[lang].home;
-const anchor = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
+const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+// menu item of the page we are on (news posts belong to "Aktualności")
+const isCurrent = (href: string) => (path === href || path.startsWith(href) ? "page" : undefined);
+const menu = nav[lang].map((item) => ({ ...item, href: routes[lang][item.key] }));
 ---
 
 <!doctype html>
@@ -73,8 +75,8 @@ const anchor = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
               <span class="label">{t.menu}</span>
             </button>
             <ul id="main-menu">
-              {nav[lang].map((item) => (
-                <li><a href={anchor(item.id)}>{item.label}</a></li>
+              {menu.map((item) => (
+                <li><a href={item.href} aria-current={isCurrent(item.href)}>{item.label}</a></li>
               ))}
               <li class="lang-item"><a href={altPath} hreflang={other} lang={other}>{t.otherLangLabel}</a></li>
             </ul>
@@ -82,6 +84,27 @@ const anchor = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
         </div>
       </div>
     </header>
+
+    <!-- slim bar that sticks to the top once the big header has scrolled away -->
+    <div class="topbar" data-topbar inert>
+      <div class="wrap topbar__inner">
+        <a class="topbar__logo" href={home} aria-label={t.homeLabel}>
+          <img src="/img/logo-small.png" width="141" height="160" alt="" />
+        </a>
+        <nav class="topbar__nav" aria-label={t.stickyNav}>
+          <ul>
+            {menu.map((item) => (
+              <li><a href={item.href} aria-current={isCurrent(item.href)}>{item.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <a class="topbar__lang" href={altPath} hreflang={other} lang={other} aria-label={t.otherLangLabel}>{t.otherLang}</a>
+        <a class="btn btn--green btn--small topbar__call" href={contact.phoneHref}><Icon name="phone" /><span>{t.call}</span></a>
+        <button class="topbar__menu" type="button" aria-expanded="false" aria-controls="main-menu" data-menu-toggle>
+          <Icon name="menu" /><span>{t.menu}</span>
+        </button>
+      </div>
+    </div>
 
     <main id="main">
       <slot />
@@ -112,8 +135,8 @@ const anchor = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
               <li><a href={contact.instagram} rel="noopener">Instagram</a></li>
             </ul>
             <ul class="footer-nav" style="margin-top:14px">
-              {nav[lang].map((item) => (
-                <li><a href={anchor(item.id)}>{item.label}</a></li>
+              {menu.map((item) => (
+                <li><a href={item.href}>{item.label}</a></li>
               ))}
             </ul>
           </div>
@@ -127,11 +150,6 @@ const anchor = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
       </div>
     </footer>
 
-    <div class="call-bar">
-      <a class="btn" href={contact.phoneHref}><Icon name="phone" />{t.call}</a>
-      <a class="btn btn--light" href={`mailto:${contact.email}`}><Icon name="mail" />{t.write}</a>
-    </div>
-
     <dialog class="lightbox" aria-label={t.photo} data-lightbox-dialog>
       <div class="lightbox__stage"><img alt="" data-lb-img /></div>
       <p class="lightbox__caption" aria-live="polite"><span data-lb-caption></span><span data-lb-count></span></p>
@@ -141,20 +159,36 @@ const anchor = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
     </dialog>
 
     <script>
-      // ---- mobile menu (inside the sun)
+      // ---- phone menu: opened from the sun or from the sticky bar
       const menu = document.querySelector<HTMLElement>("[data-menu]");
-      const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
-      if (menu && toggle) {
+      const toggles = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-menu-toggle]"));
+      if (menu && toggles.length) {
         const setOpen = (open: boolean) => {
           menu.classList.toggle("is-open", open);
-          toggle.setAttribute("aria-expanded", String(open));
+          toggles.forEach((b) => b.setAttribute("aria-expanded", String(open)));
         };
-        toggle.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+        toggles.forEach((b) =>
+          b.addEventListener("click", (e) => {
+            e.stopPropagation();
+            setOpen(!menu.classList.contains("is-open"));
+          }),
+        );
         menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
         document.addEventListener("keydown", (e) => e.key === "Escape" && setOpen(false));
         document.addEventListener("click", (e) => {
           if (menu.classList.contains("is-open") && !menu.contains(e.target as Node)) setOpen(false);
         });
+      }
+
+      // ---- sticky bar: shown once the big header (logo + sun) is out of view
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const bar = document.querySelector<HTMLElement>("[data-topbar]");
+      if (header && bar && "IntersectionObserver" in window) {
+        new IntersectionObserver(([entry]) => {
+          const show = !entry.isIntersecting;
+          document.documentElement.classList.toggle("has-topbar", show);
+          bar.inert = !show;
+        }).observe(header);
       }
 
       // ---- tabs (daily schedule, menu, gallery albums)
@@ -176,7 +210,8 @@ const anchor = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
             if (e.key === "ArrowLeft") select((i - 1 + tabs.length) % tabs.length, true);
           });
         });
-        select(Math.max(0, tabs.findIndex((t) => t.getAttribute("aria-selected") === "true")));
+        const fromHash = tabs.findIndex((t) => location.hash && t.dataset.hash === location.hash.slice(1));
+        select(fromHash >= 0 ? fromHash : Math.max(0, tabs.findIndex((t) => t.getAttribute("aria-selected") === "true")));
       });
 
       // ---- gallery filter

@@ -1,0 +1,42 @@
+---
+import InnerPage from "./InnerPage.astro";
+import PhotoGrid from "./PhotoGrid.astro";
+import gallery from "../data/gallery.json";
+import { home, menu, type Lang } from "../data/site";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = home[lang].food;
+const m = menu[lang];
+const all = gallery.flatMap((a) => a.items);
+const photos = [5, 6, 32].map((i) => all[i]);
+---
+<InnerPage lang={lang} page="food" title={c.title} description={c.text[0]}>
+  <div class="prose">
+    {c.text.map((p) => <p>{p}</p>)}
+  </div>
+  <div class="menu-box" data-tabs>
+    <h2 class="subhead">{c.menuTitle}</h2>
+    <div class="tabs__list" role="tablist" aria-label={c.menuTitle}>
+      {m.days.map((d, i) => (
+        <button class="tabs__tab" type="button" role="tab" id={`menu-tab-${i}`} aria-controls={`menu-panel-${i}`} aria-selected={i === 0 ? "true" : "false"}>
+          {d}
+        </button>
+      ))}
+    </div>
+    {m.rows.map((day, i) => (
+      <div class="tabs__panel" role="tabpanel" id={`menu-panel-${i}`} aria-labelledby={`menu-tab-${i}`}>
+        <h3 class="visually-hidden">{m.days[i]}</h3>
+        <ul class="menu-day">
+          {day.map((dish, k) => (
+            <li><b>{m.meals[k]}</b><span>{dish}</span></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <a class="menu-download" href="/media/menu.doc" download>{c.menuDownload}</a>
+  </div>
+  <PhotoGrid photos={photos} class="photo-grid--3" />
+</InnerPage>

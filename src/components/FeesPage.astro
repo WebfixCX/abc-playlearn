@@ -1,0 +1,30 @@
+---
+import InnerPage from "./InnerPage.astro";
+import { home, type Lang } from "../data/site";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = home[lang].fees;
+const desc = c.cards.map((f) => `${f.label}: ${f.amount} (${f.note})`).join(", ");
+---
+<InnerPage lang={lang} page="fees" title={c.title} description={desc}>
+  <!-- the same coloured cards as on the home page of the old site -->
+  <div class="cards cards--fees">
+    {c.cards.map((f, i) => (
+      <div class={`card ${["card--yellow", "card--olive", "card--orange"][i]}`}>
+        <h2>{f.label}</h2>
+        <p class="card__amount">{f.amount}</p>
+        <p>{f.note}</p>
+      </div>
+    ))}
+  </div>
+  <div class="fees-more">
+    <h2 class="subhead">{c.includedTitle}</h2>
+    <ul class="flowers">
+      {c.included.map((item) => <li>{item}</li>)}
+    </ul>
+    <p class="fees-extra"><b>{c.extraTitle}:</b> {c.extra}</p>
+  </div>
+</InnerPage>

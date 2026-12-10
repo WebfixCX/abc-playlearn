@@ -32,37 +32,37 @@
     },
     {
       "source": "/site/o-nas/",
-      "destination": "/#o-nas",
+      "destination": "/o-nas/",
       "permanent": true
     },
     {
       "source": "/site/metoda-nauczania/",
-      "destination": "/#metoda",
+      "destination": "/metoda-nauczania/",
       "permanent": true
     },
     {
       "source": "/site/zywienie/",
-      "destination": "/#zywienie",
+      "destination": "/zywienie/",
       "permanent": true
     },
     {
       "source": "/site/oplaty/",
-      "destination": "/#oplaty",
+      "destination": "/oplaty/",
       "permanent": true
     },
     {
       "source": "/site/dzieci-3-letnie/",
-      "destination": "/#rozklad-dnia",
+      "destination": "/rozklad-dnia/#dzieci-3-4",
       "permanent": true
     },
     {
       "source": "/site/dzieci-5-6-letnie/",
-      "destination": "/#rozklad-dnia",
+      "destination": "/rozklad-dnia/#dzieci-5-6",
       "permanent": true
     },
     {
       "source": "/site/kontakt/",
-      "destination": "/#kontakt",
+      "destination": "/kontakt/",
       "permanent": true
     },
     {

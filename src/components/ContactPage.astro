@@ -1,0 +1,39 @@
+---
+import InnerPage from "./InnerPage.astro";
+import { contact, home, ui, type Lang } from "../data/site";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const c = home[lang].contactSection;
+---
+<InnerPage lang={lang} page="contact" title={c.title} intro={c.intro}>
+  <div class="contact">
+    <div>
+      <dl class="contact-list">
+        <div><dt>{c.address}</dt><dd>{contact.street}, {contact.city}<br />{contact.district}</dd></div>
+        <div><dt>{c.phone}</dt><dd><a href={contact.phoneHref}>{contact.phone}</a></dd></div>
+        <div><dt>{c.email}</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+        <div><dt>{c.hours}</dt><dd>{c.hoursValue}</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn btn--green" href={contact.phoneHref}>{t.call}</a>
+        <a class="btn" href={`mailto:${contact.email}`}>{t.write}</a>
+      </div>
+      <p class="social">
+        <a href={contact.facebook} rel="noopener">Facebook</a>
+        <a href={contact.instagram} rel="noopener">Instagram</a>
+      </p>
+    </div>
+    <div class="map">
+      <div>
+        <p class="map__address">{contact.street}<br />{contact.city}</p>
+        <button class="btn" type="button" data-map={contact.mapsEmbed} data-title={`${contact.street}, ${contact.city}`}>{t.showMap}</button>
+        <p class="map__note">{t.mapNote} <a href={contact.mapsLink} rel="noopener">{t.openMaps}</a></p>
+      </div>
+    </div>
+  </div>
+  <img class="contact__drawing" src="/img/drawing-family.webp" width="670" height="400" alt="" loading="lazy" />
+</InnerPage>
