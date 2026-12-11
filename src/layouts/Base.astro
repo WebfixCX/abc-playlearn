@@ -4,7 +4,7 @@ import "@fontsource/outfit/500.css";
 import "@fontsource/outfit/600.css";
 import "../styles/global.css";
 import Icon from "../components/Icon.astro";
-import { contact, nav, routes, ui, NOINDEX, type Lang } from "../data/site";
+import { contact, nav, routes, ui, CONCEPT, NOINDEX, type Lang } from "../data/site";
 
 interface Props {
   lang: Lang;
@@ -57,10 +57,11 @@ const menu = nav[lang].map((item) => ({ ...item, href: routes[lang][item.key] })
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(image, Astro.site).href} />
     <meta name="twitter:card" content="summary_large_image" />
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {jsonLd && !CONCEPT && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <a class="skip-link" href="#main">{t.skip}</a>
+    {CONCEPT && <p class="concept-banner" role="note">{t.concept}</p>}
 
     <header class="site-header">
       <div class="wrap">
@@ -144,7 +145,7 @@ const menu = nav[lang].map((item) => ({ ...item, href: routes[lang][item.key] })
       </div>
       <div class="footer-bottom">
         <div class="wrap">
-          <span>© {new Date().getFullYear()} {contact.legalName}. {t.rights}</span>
+          {CONCEPT ? <span>{t.concept}</span> : <span>© {new Date().getFullYear()} {contact.legalName}. {t.rights}</span>}
           <a href={altPath} hreflang={other} lang={other}>{t.otherLangLabel}</a>
         </div>
       </div>
@@ -163,7 +164,15 @@ const menu = nav[lang].map((item) => ({ ...item, href: routes[lang][item.key] })
       const menu = document.querySelector<HTMLElement>("[data-menu]");
       const toggles = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-menu-toggle]"));
       if (menu && toggles.length) {
+        // the phone menu panel opens right under whatever is at the top: the big header or the sticky bar
+        const place = () => {
+          const stuck = document.documentElement.classList.contains("has-topbar");
+          const ref = document.querySelector(stuck ? "[data-topbar]" : ".site-header");
+          const bottom = ref ? ref.getBoundingClientRect().bottom : 0;
+          menu.style.setProperty("--menu-top", `${Math.max(8, Math.round(stuck ? bottom + 9 : bottom - 10))}px`);
+        };
         const setOpen = (open: boolean) => {
+          if (open) place();
           menu.classList.toggle("is-open", open);
           toggles.forEach((b) => b.setAttribute("aria-expanded", String(open)));
         };

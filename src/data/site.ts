@@ -6,6 +6,9 @@ export type Lang = "pl" | "en";
 /** Keep true until the client approves the new site: adds noindex and blocks crawlers. */
 export const NOINDEX = true;
 
+/** Keep true while this is only a concept shown to the client: adds a "not the official site" banner. */
+export const CONCEPT = true;
+
 export const contact = {
   name: "ABC Play & Learn",
   legalName: "Niepubliczne Przedszkole Anglojęzyczne ABC Play & Learn",
@@ -91,6 +94,7 @@ export const ui = {
     call: "Zadzwoń",
     write: "Napisz",
     stickyNav: "Menu (przypięte)",
+    concept: "Koncepcja nowej strony przygotowana przez WebfixCX. To nie jest oficjalna strona przedszkola ABC Play & Learn.",
     homeLabel: "ABC Play & Learn – strona główna",
     prev: "Poprzednie zdjęcie",
     next: "Następne zdjęcie",
@@ -132,6 +136,7 @@ export const ui = {
     call: "Call us",
     write: "Email us",
     stickyNav: "Menu (pinned)",
+    concept: "Website redesign concept by WebfixCX. This is not the official website of ABC Play & Learn.",
     homeLabel: "ABC Play & Learn – home page",
     prev: "Previous photo",
     next: "Next photo",

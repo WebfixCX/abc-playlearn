@@ -46,7 +46,9 @@ Where to change things:
 
 The preview is hidden from search engines. When the client approves:
 
-1. Set `NOINDEX = false` in `src/data/site.ts` (removes the `noindex` tag and opens `robots.txt`).
+1. Set `NOINDEX = false` in `src/data/site.ts` (removes the `noindex` tag and opens `robots.txt`), and
+   `CONCEPT = false` (removes the "concept by WebfixCX, not the official site" banner). Only after the
+   client has agreed in writing to the use of their logo, texts and photos.
 2. Point abc.org.pl at the Vercel project.
 3. Old links keep working: `vercel.json` redirects `/site/...` pages and posts to their new addresses.
 
